@@ -1,4 +1,4 @@
-# Product Management System
+# Product Management System V1
 
 A modern, feature-rich product management application built with Angular 18, featuring a comprehensive dashboard, CRUD operations, and advanced data management capabilities.
 
@@ -74,8 +74,8 @@ npm install -g @angular/cli
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/yourusername/angular-product-management-app.git
-cd angular-product-management-app
+git clone https://github.com/SOULEYMANEHAMANEADJI/angular-product-mgt-app-v1.git
+cd angular-product-management-app-v1
 ```
 
 2. **Install dependencies**
@@ -359,16 +359,12 @@ npm install
 - [ ] Multi-warehouse support
 - [ ] Product reviews and ratings
 
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
 ## Author
 
 **Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- LinkedIn: [Your Name](https://linkedin.com/in/yourprofile)
-- Email: your.email@example.com
+- GitHub: [@yourusername](https://github.com/SOULEYMANEHAMANEADJI)
+- LinkedIn: [HAMANE ADJI](https://www.linkedin.com/in/souleymane-h-69b518197/)
+- Email: shamaneadji@gmail.com
 
 ## Acknowledgments
 
