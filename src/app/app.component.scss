@@ -1,0 +1,181 @@
+.app-toolbar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+  .app-title {
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+  }
+
+  .spacer {
+    flex: 1 1 auto;
+  }
+
+  .datetime-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 8px 16px;
+    border-radius: 20px;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+
+    .datetime-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+
+    .datetime-text {
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+  }
+
+  .language-toggle {
+    margin-left: 8px;
+
+    .flag-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+  }
+
+  .theme-toggle {
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+// Language menu styles
+::ng-deep .mat-mdc-menu-panel {
+  .flag-icon {
+    font-size: 1.3rem;
+    margin-right: 8px;
+  }
+
+  button.active {
+    background-color: rgba(102, 126, 234, 0.1);
+    font-weight: 500;
+  }
+}
+
+.app-container {
+  height: calc(100vh - 64px);
+}
+
+.app-drawer {
+  width: 250px;
+  border-right: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+
+  mat-nav-list {
+    padding-top: 16px;
+
+    a {
+      margin: 4px 8px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      color: var(--text-primary);
+
+      &:hover {
+        background: var(--hover-bg);
+      }
+
+      &.active-link {
+        background: var(--gradient-primary);
+        color: white;
+
+        mat-icon {
+          color: white;
+        }
+      }
+
+      mat-icon {
+        color: #667eea;
+      }
+    }
+  }
+
+  .drawer-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+
+    p {
+      margin: 4px 0;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-align: center;
+
+      &.version-info {
+        font-weight: 500;
+      }
+
+      &.copyright {
+        opacity: 0.7;
+      }
+    }
+  }
+}
+
+.app-content {
+  background: var(--bg-primary);
+  overflow: auto;
+}
+
+@media (max-width: 768px) {
+  .app-toolbar {
+    .datetime-container {
+      .datetime-text {
+        font-size: 0.75rem;
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  .app-drawer {
+    width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-toolbar {
+    .app-title {
+      font-size: 1.25rem;
+    }
+
+    .datetime-container {
+      padding: 6px 12px;
+
+      .datetime-icon {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+      }
+
+      .datetime-text {
+        font-size: 0.7rem;
+        max-width: 150px;
+      }
+    }
+  }
+}
+

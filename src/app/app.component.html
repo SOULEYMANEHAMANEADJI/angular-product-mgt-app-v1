@@ -1,0 +1,66 @@
+<mat-toolbar color="primary" class="app-toolbar">
+  <button mat-icon-button (click)="drawer.toggle()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="app-title">{{ 'APP.TITLE' | translate }}</span>
+  <span class="spacer"></span>
+  <div class="datetime-container">
+    <mat-icon class="datetime-icon">schedule</mat-icon>
+    <span class="datetime-text">{{ currentDateTime() }}</span>
+  </div>
+
+  <!-- Language selector -->
+  <button mat-icon-button type="button" [matMenuTriggerFor]="languageMenu" class="language-toggle" [title]="'Langue'">
+    <span class="flag-icon">{{ languageService.currentLanguage().flag }}</span>
+  </button>
+  <mat-menu #languageMenu="matMenu">
+    <button mat-menu-item type="button"
+            *ngFor="let lang of languageService.availableLanguages"
+            (click)="changeLanguage(lang.code)"
+            [class.active]="languageService.currentLanguage().code === lang.code">
+      <span class="flag-icon">{{ lang.flag }}</span>
+      <span>{{ lang.name }}</span>
+    </button>
+  </mat-menu>
+
+  <button mat-icon-button type="button" (click)="toggleTheme()" class="theme-toggle" [title]="(themeService.isDarkMode() ? 'THEME.LIGHT_MODE' : 'THEME.DARK_MODE') | translate">
+    <mat-icon>{{ themeService.isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+</mat-toolbar>
+
+<mat-drawer-container class="app-container" autosize>
+  <mat-drawer #drawer class="app-drawer" mode="side" opened>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>{{ 'MENU.DASHBOARD' | translate }}</span>
+      </a>
+
+      <a mat-list-item routerLink="/products" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>inventory_2</mat-icon>
+        <span matListItemTitle>{{ 'MENU.PRODUCTS' | translate }}</span>
+      </a>
+
+      <a mat-list-item routerLink="/categories" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>category</mat-icon>
+        <span matListItemTitle>{{ 'MENU.CATEGORIES' | translate }}</span>
+      </a>
+
+      <a mat-list-item routerLink="/import-export" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>import_export</mat-icon>
+        <span matListItemTitle>{{ 'MENU.IMPORT_EXPORT' | translate }}</span>
+      </a>
+
+      <mat-divider></mat-divider>
+
+      <div class="drawer-footer">
+        <p class="version-info">{{ 'APP.VERSION' | translate }}</p>
+        <p class="copyright">{{ 'APP.COPYRIGHT' | translate }}</p>
+      </div>
+    </mat-nav-list>
+  </mat-drawer>
+
+  <mat-drawer-content class="app-content">
+    <router-outlet></router-outlet>
+  </mat-drawer-content>
+</mat-drawer-container>

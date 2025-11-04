@@ -1,0 +1,6 @@
+nom,description,icone,couleur
+"Électronique","Appareils et composants électroniques","computer","linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+"Audio","Équipements audio et casques","headset","linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
+"Accessoires PC","Périphériques et accessoires informatiques","keyboard","linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
+"Mémoire","Composants de stockage et mémoire","memory","linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)"
+"Réseau","Équipements de réseau et connectivité","router","linear-gradient(135deg, #fa709a 0%, #fee140 100%)"
